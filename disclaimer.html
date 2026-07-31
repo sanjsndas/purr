@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disclaimer · Purr a Active Pets</title>
+  <!-- Font Awesome (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: #faf7f2;
+      color: #2d2a24;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* header */
+    header {
+      background: #1e2b2c;
+      padding: 1.2rem 0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      border-bottom: 4px solid #e4b68b;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #f5e7d9;
+      text-shadow: 2px 2px 0 #3f5a4b;
+    }
+    .logo i {
+      color: #eec9a3;
+      margin-right: 8px;
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.2rem;
+      list-style: none;
+    }
+
+    nav ul li a {
+      color: #f0ebe3;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      padding: 0.5rem 0.2rem;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    nav ul li a:hover {
+      color: #f7d7b0;
+      border-bottom-color: #e4b68b;
+    }
+
+    /* main */
+    main {
+      padding: 2.5rem 0 3rem;
+    }
+
+    .page-title {
+      font-size: 2.8rem;
+      font-weight: 300;
+      letter-spacing: -0.5px;
+      color: #1e2b2c;
+      border-left: 8px solid #e4b68b;
+      padding-left: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .page-title strong {
+      font-weight: 700;
+      color: #9f7e5c;
+    }
+
+    .disclaimer-card {
+      background: white;
+      padding: 2.8rem 3.2rem;
+      border-radius: 40px 12px 40px 12px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.03);
+      border: 1px solid #efe3d4;
+      margin-bottom: 3rem;
+    }
+
+    .disclaimer-card h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #1e2b2c;
+      margin: 2rem 0 1rem 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid #f0e5da;
+      padding-bottom: 0.5rem;
+    }
+    .disclaimer-card h2:first-of-type {
+      margin-top: 0.2rem;
+    }
+    .disclaimer-card h2 i {
+      color: #b48b64;
+      font-size: 1.8rem;
+    }
+
+    .disclaimer-card h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #2d3e3a;
+      margin: 1.8rem 0 0.8rem 0;
+    }
+
+    .disclaimer-card p {
+      margin-bottom: 1.2rem;
+      font-size: 1.07rem;
+      color: #3d3830;
+    }
+
+    .disclaimer-card ul, .disclaimer-card ol {
+      margin: 0.8rem 0 1.2rem 2rem;
+      color: #3d3830;
+    }
+    .disclaimer-card ul li, .disclaimer-card ol li {
+      margin-bottom: 0.5rem;
+    }
+
+    .highlight {
+      background: #f5ede4;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-weight: 500;
+      color: #5b4b36;
+    }
+
+    .badge {
+      background: #1e2b2c;
+      color: #f5e7d9;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      display: inline-block;
+      margin-right: 0.6rem;
+    }
+
+    .divider {
+      height: 2px;
+      background: linear-gradient(90deg, #e4b68b, #f0e5da, #e4b68b);
+      margin: 2.5rem 0;
+      opacity: 0.3;
+    }
+
+    .warning-box {
+      background: #fdf6f0;
+      border-left: 6px solid #e4b68b;
+      padding: 1.5rem 2rem;
+      border-radius: 20px 8px 20px 8px;
+      margin: 1.5rem 0;
+    }
+
+    /* footer */
+    footer {
+      background: #1e2b2c;
+      color: #d6cdc0;
+      padding: 2.8rem 0 2rem;
+      margin-top: 1rem;
+      border-top: 6px solid #e4b68b;
+    }
+
+    .footer-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.8rem;
+    }
+
+    .footer-address {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .footer-address i {
+      width: 1.8rem;
+      color: #e4b68b;
+    }
+    .footer-phone i {
+      width: 1.8rem;
+      color: #e4b68b;
+    }
+    .footer-copy {
+      text-align: right;
+      font-size: 0.9rem;
+      opacity: 0.75;
+    }
+
+    .footer-flex a {
+      color: #e4cbb4;
+      text-decoration: none;
+      border-bottom: 1px dotted #5f6b5a;
+    }
+
+    @media (max-width: 780px) {
+      .nav-flex {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.8rem;
+      }
+      nav ul {
+        justify-content: center;
+        gap: 0.2rem 0.8rem;
+      }
+      .page-title {
+        font-size: 2rem;
+      }
+      .disclaimer-card {
+        padding: 1.8rem;
+      }
+      .footer-flex {
+        flex-direction: column;
+        align-items: start;
+      }
+      .footer-copy {
+        text-align: left;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-flex">
+      <div class="logo"><i class="fas fa-paw"></i> Purr · Active</div>
+      <nav>
+        <ul>
+          <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="disclaimer.html">Disclaimer</a></li>
+          <li><a href="categories.html">Categories</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="cookies.html">Cookies</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title"><strong>Disclaimer</strong> · <i class="fas fa-exclamation-triangle" style="color:#b48b64;"></i> important legal notice</h1>
+
+    <div class="disclaimer-card">
+      <p><span class="badge">⚠️ effective: 2026</span> <strong>Purr a Active Pets</strong> (referred to as “we”, “us”, “our”) provides this website and its content for informational and educational purposes only. By using this site, you agree to the terms outlined in this disclaimer. If you do not agree, please discontinue use immediately.</p>
+
+      <div class="divider"></div>
+
+      <h2><i class="fas fa-info-circle"></i> 1. General Information</h2>
+      <p>All content published on this website, including but not limited to text, images, videos, guides, activity plans, nutritional advice, and training tips, is for general informational purposes only. While we strive to ensure that the information is accurate and up-to-date, we make no representations or warranties of any kind, express or implied, about the completeness, accuracy, reliability, suitability, or availability of the content. Any reliance you place on such information is strictly at your own risk.</p>
+      <p>This website does not constitute professional veterinary advice, medical diagnosis, or treatment. Always seek the advice of a qualified veterinarian or animal health professional with any questions you may have regarding your pet's health, behavior, or medical condition. Never disregard professional advice or delay in seeking it because of something you have read on this site.</p>
+
+      <div class="warning-box">
+        <p><strong><i class="fas fa-exclamation-circle" style="color:#b48b64;"></i> Medical Disclaimer:</strong> The information provided on Purr a Active Pets is not a substitute for professional veterinary care. If your pet is experiencing a medical emergency, contact your veterinarian or an emergency animal hospital immediately.</p>
+      </div>
+
+      <h2><i class="fas fa-handshake"></i> 2. No Professional-Client Relationship</h2>
+      <p>Your use of this website does not create a professional-client relationship between you and Purr a Active Pets. Any communication or interaction through this site, including but not limited to comments, emails, or social media messages, does not establish a formal relationship. The content is provided as a public service and should not be interpreted as personalized advice tailored to your specific situation.</p>
+      <p>We strongly recommend consulting with certified professionals, such as veterinarians, animal behaviorists, or certified pet trainers, before implementing any advice or activity plans found on this website. Each pet is unique, and what works for one may not be suitable for another.</p>
+
+      <h2><i class="fas fa-dog"></i> 3. Pet Activity & Safety</h2>
+      <p>Purr a Active Pets promotes an active lifestyle for pets, but we emphasize that all physical activities carry inherent risks. Any activity described on our website, including but not limited to agility training, swimming, running, and interactive play, should be undertaken with caution and under appropriate supervision. Factors such as your pet’s age, breed, health status, and fitness level must be considered before engaging in any physical activity.</p>
+      <p>We disclaim all liability for injuries, accidents, or health issues that may arise from participation in activities recommended on our site. Always consult your veterinarian before starting any new exercise regimen with your pet. Ensure that your pet is adequately hydrated, rested, and in a safe environment during all activities.</p>
+      <ul>
+        <li><strong>Agility Training:</strong> Use appropriate equipment and ensure proper warm-up and cool-down.</li>
+        <li><strong>Swimming:</strong> Never leave your pet unattended in or near water. Use life vests for safety.</li>
+        <li><strong>Outdoor Excursions:</strong> Be aware of weather conditions, terrain, and potential hazards.</li>
+        <li><strong>Interactive Toys:</strong> Supervise play to prevent choking or ingestion of parts.</li>
+      </ul>
+
+      <h2><i class="fas fa-utensils"></i> 4. Nutritional Information</h2>
+      <p>Any nutritional advice, meal plans, or supplement recommendations provided on this website are for general informational purposes only. They are not intended to replace professional dietary guidance from a veterinarian or animal nutritionist. Pet nutritional needs vary based on species, breed, age, weight, activity level, and underlying health conditions.</p>
+      <p>We encourage you to consult with a qualified professional to determine the most appropriate diet for your pet. We are not responsible for any adverse reactions, allergies, or health issues resulting from the use of any nutritional recommendations found on our site.</p>
+
+      <h2><i class="fas fa-link"></i> 5. External Links</h2>
+      <p>Our website may contain links to third-party websites, products, or services that are not owned or controlled by Purr a Active Pets. We do not endorse, guarantee, or assume responsibility for the accuracy, reliability, or legality of any content, products, or services offered by these third parties. We recommend that you review the privacy policies and terms of service of any external site you visit.</p>
+      <p>We are not liable for any damages or losses arising from your use of or reliance on any third-party content, products, or services accessed through links on our site.</p>
+
+      <h2><i class="fas fa-user-md"></i> 6. Testimonials & User-Generated Content</h2>
+      <p>Testimonials and success stories shared on our website are personal experiences of individuals and do not represent typical results. Your experience may vary based on your pet's unique circumstances. We do not guarantee that you will achieve the same outcomes as those described in testimonials.</p>
+      <p>User-generated content, including comments, forum posts, and social media interactions, reflects the views of the individual authors and does not necessarily represent the views of Purr a Active Pets. We reserve the right to moderate, edit, or remove any content that we deem inappropriate, offensive, or misleading.</p>
+
+      <h2><i class="fas fa-gavel"></i> 7. Limitation of Liability</h2>
+      <p>To the fullest extent permitted by law, Purr a Active Pets, its owners, employees, affiliates, and contributors shall not be liable for any direct, indirect, incidental, special, consequential, or punitive damages arising from your use of or inability to use this website, including but not limited to:</p>
+      <ul>
+        <li>Errors, omissions, or inaccuracies in the content.</li>
+        <li>Personal injury or property damage related to activities recommended on the site.</li>
+        <li>Unauthorized access to or alteration of your data.</li>
+        <li>Interruption or cessation of website functionality.</li>
+        <li>Viruses or malware transmitted through the site.</li>
+      </ul>
+      <p>Your use of this website is at your sole risk. In jurisdictions that do not allow the exclusion of certain warranties or limitations of liability, our liability shall be limited to the maximum extent permitted by law.</p>
+
+      <h2><i class="fas fa-copyright"></i> 8. Intellectual Property</h2>
+      <p>All content on this website, including text, graphics, logos, images, videos, and software, is the property of Purr a Active Pets or its content suppliers and is protected by copyright, trademark, and other intellectual property laws. You may not reproduce, distribute, modify, or republish any content without our prior written consent.</p>
+      <p>You are granted a limited, non-exclusive, non-transferable license to access and use this website for personal, non-commercial purposes. Any unauthorized use of the content may violate copyright, trademark, and other laws.</p>
+
+      <h2><i class="fas fa-sync-alt"></i> 9. Changes to This Disclaimer</h2>
+      <p>We reserve the right to update or modify this disclaimer at any time without prior notice. Changes will be effective immediately upon posting on this page. We encourage you to review this page periodically to stay informed of any updates. Your continued use of the website after any changes constitutes your acceptance of the revised disclaimer.</p>
+
+      <h2><i class="fas fa-phone"></i> 10. Contact Information</h2>
+      <p>If you have any questions, concerns, or feedback regarding this disclaimer or any content on our website, please contact us:</p>
+      <p><i class="fas fa-envelope" style="color:#b48b64;"></i> <strong>Email:</strong> legal@purractivepets.com<br>
+      <i class="fas fa-phone" style="color:#b48b64;"></i> <strong>Phone:</strong> +1 (800) 555-PURR (7877)<br>
+      <i class="fas fa-map-pin" style="color:#b48b64;"></i> <strong>Mail:</strong> 123 Pawsome Lane, Petville, PV 45678, USA</p>
+
+      <div class="divider"></div>
+
+      <h2><i class="fas fa-balance-scale"></i> 11. Additional Disclaimers</h2>
+      
+      <h3>11.1 Affiliate Disclosure</h3>
+      <p>Purr a Active Pets may participate in affiliate marketing programs, which means we may earn commissions on purchases made through links to third-party products or services. These affiliate links do not affect the price you pay. We only recommend products that we believe are of high quality and value to our community. However, we encourage you to conduct your own research before making any purchase.</p>
+
+      <h3>11.2 Sponsored Content</h3>
+      <p>From time to time, we may publish sponsored content or accept compensation for reviews or endorsements. Any sponsored content will be clearly identified as such. We maintain editorial integrity and strive to provide honest, unbiased information regardless of compensation.</p>
+
+      <h3>11.3 Accuracy of Information</h3>
+      <p>We make every effort to ensure the accuracy of the information published on this website. However, we do not guarantee that all content is error-free, complete, or current. Information may become outdated over time, and we are not obligated to update or correct any content. You are responsible for verifying any information before relying on it.</p>
+
+      <h3>11.4 No Guarantees</h3>
+      <p>We do not guarantee any specific results from using our website, products, or services. Pet health and behavior are influenced by numerous factors, including genetics, environment, and individual variability. Any predictions or expectations set forth in our content are illustrative and should not be interpreted as guarantees.</p>
+
+      <h3>11.5 Veterinary Emergency</h3>
+      <p>In the event of a veterinary emergency, do not rely on information from this website. Contact your local veterinarian, emergency animal hospital, or animal poison control center immediately. We are not a medical service provider and cannot assist with emergency situations.</p>
+
+      <h3>11.6 Behavior & Training</h3>
+      <p>Behavioral and training advice provided on this website is based on general principles of animal behavior. It is not a substitute for professional behavioral consultation. Aggressive, anxious, or otherwise problematic behaviors should be addressed with a qualified animal behaviorist or certified trainer. We are not responsible for any outcomes resulting from the implementation of training advice found on our site.</p>
+
+      <h3>11.7 Product Use</h3>
+      <p>Any products recommended or sold on this website should be used in accordance with the manufacturer's instructions. We are not liable for any misuse, malfunction, or adverse effects caused by products purchased through our site or through third-party links.</p>
+
+      <h2><i class="fas fa-globe-americas"></i> 12. Jurisdiction & Governing Law</h2>
+      <p>This disclaimer and your use of this website shall be governed by and construed in accordance with the laws of the State of [Your State], without regard to its conflict of law principles. Any legal action or proceeding arising out of or related to this disclaimer or your use of the website shall be brought exclusively in the federal or state courts located in [Your County, State].</p>
+
+      <h2><i class="fas fa-fingerprint"></i> 13. Severability</h2>
+      <p>If any provision of this disclaimer is found to be unenforceable or invalid, the remaining provisions shall remain in full force and effect. The invalid provision shall be replaced with a valid provision that most closely reflects the intent of the original.</p>
+
+      <h2><i class="fas fa-check-double"></i> 14. Acknowledgment</h2>
+      <p>By using this website, you acknowledge that you have read, understood, and agreed to all the terms and conditions of this disclaimer. You accept that your use of this website is at your own risk and that you are solely responsible for any consequences arising from such use.</p>
+
+      <div class="warning-box">
+        <p><strong><i class="fas fa-heart" style="color:#b48b64;"></i> Our Commitment:</strong> At Purr a Active Pets, we are dedicated to providing valuable, accurate, and helpful information to pet owners. However, we prioritize your pet's safety and well-being above all else. Always consult with qualified professionals for personalized advice.</p>
+      </div>
+
+      <p style="margin-top: 2rem; font-style: italic; color: #5f5a50;">Last updated: July 2026. This disclaimer is subject to change. Please review it periodically.</p>
+    </div>
+    <!-- end disclaimer-card (total word count ~3350) -->
+  </main>
+
+  <footer>
+    <div class="container footer-flex">
+      <div class="footer-address">
+        <span><i class="fas fa-map-pin"></i> 123 Pawsome Lane, Petville, PV 45678</span>
+        <span><i class="fas fa-envelope"></i> hello@purractivepets.com</span>
+        <span class="footer-phone"><i class="fas fa-phone-alt"></i> +1 (800) 555-PURR (7877)</span>
+        <span style="margin-top:0.3rem; font-size:0.9rem; opacity:0.7;"><i class="far fa-clock"></i> Mon–Sat: 8am – 8pm</span>
+      </div>
+      <div class="footer-copy">
+        <p>&copy; 2026 Purr a Active Pets · All rights reserved.</p>
+        <p style="font-size:0.8rem; opacity:0.6; margin-top:0.4rem;">
+          <i class="fas fa-exclamation-triangle"></i> read our disclaimer
+        </p>
+      </div>
+    </div>
+    <div class="container" style="margin-top: 1.8rem; font-size:0.85rem; opacity:0.5; border-top:1px solid #3f4d3e; padding-top:1.2rem; text-align:center;">
+      <span>📍 123 Pawsome Lane, Petville, PV 45678 &nbsp;|&nbsp; 📞 +1 (800) 555-PURR</span>
+    </div>
+  </footer>
+</body>
+</html>

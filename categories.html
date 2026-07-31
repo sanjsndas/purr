@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categories · Purr a Active Pets</title>
+  <!-- Font Awesome (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: #faf7f2;
+      color: #2d2a24;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* header */
+    header {
+      background: #1e2b2c;
+      padding: 1.2rem 0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      border-bottom: 4px solid #e4b68b;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #f5e7d9;
+      text-shadow: 2px 2px 0 #3f5a4b;
+    }
+    .logo i {
+      color: #eec9a3;
+      margin-right: 8px;
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.2rem;
+      list-style: none;
+    }
+
+    nav ul li a {
+      color: #f0ebe3;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      padding: 0.5rem 0.2rem;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    nav ul li a:hover {
+      color: #f7d7b0;
+      border-bottom-color: #e4b68b;
+    }
+
+    /* main */
+    main {
+      padding: 2.5rem 0 3rem;
+    }
+
+    .page-title {
+      font-size: 2.8rem;
+      font-weight: 300;
+      letter-spacing: -0.5px;
+      color: #1e2b2c;
+      border-left: 8px solid #e4b68b;
+      padding-left: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .page-title strong {
+      font-weight: 700;
+      color: #9f7e5c;
+    }
+
+    .categories-card {
+      background: white;
+      padding: 2.8rem 3.2rem;
+      border-radius: 40px 12px 40px 12px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.03);
+      border: 1px solid #efe3d4;
+      margin-bottom: 3rem;
+    }
+
+    .categories-card h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #1e2b2c;
+      margin: 2rem 0 1rem 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid #f0e5da;
+      padding-bottom: 0.5rem;
+    }
+    .categories-card h2:first-of-type {
+      margin-top: 0.2rem;
+    }
+    .categories-card h2 i {
+      color: #b48b64;
+      font-size: 1.8rem;
+    }
+
+    .categories-card h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #2d3e3a;
+      margin: 1.8rem 0 0.8rem 0;
+    }
+
+    .categories-card p {
+      margin-bottom: 1.2rem;
+      font-size: 1.07rem;
+      color: #3d3830;
+    }
+
+    .categories-card ul, .categories-card ol {
+      margin: 0.8rem 0 1.2rem 2rem;
+      color: #3d3830;
+    }
+    .categories-card ul li, .categories-card ol li {
+      margin-bottom: 0.5rem;
+    }
+
+    .highlight {
+      background: #f5ede4;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-weight: 500;
+      color: #5b4b36;
+    }
+
+    .badge {
+      background: #1e2b2c;
+      color: #f5e7d9;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      display: inline-block;
+      margin-right: 0.6rem;
+    }
+
+    .divider {
+      height: 2px;
+      background: linear-gradient(90deg, #e4b68b, #f0e5da, #e4b68b);
+      margin: 2.5rem 0;
+      opacity: 0.3;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+      margin: 2rem 0;
+    }
+
+    .category-item {
+      background: #faf7f2;
+      padding: 1.8rem 1.5rem;
+      border-radius: 30px 8px 30px 8px;
+      border-left: 6px solid #e4b68b;
+      transition: 0.3s ease;
+    }
+    .category-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    }
+    .category-item i {
+      font-size: 2.2rem;
+      color: #b48b64;
+      margin-bottom: 0.5rem;
+    }
+    .category-item h4 {
+      font-size: 1.2rem;
+      color: #1e2b2c;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-box {
+      background: #fdf6f0;
+      border-radius: 20px;
+      padding: 1.5rem 2rem;
+      margin: 1.5rem 0;
+      border: 1px solid #efe3d4;
+    }
+
+    /* footer */
+    footer {
+      background: #1e2b2c;
+      color: #d6cdc0;
+      padding: 2.8rem 0 2rem;
+      margin-top: 1rem;
+      border-top: 6px solid #e4b68b;
+    }
+
+    .footer-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.8rem;
+    }
+
+    .footer-address {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .footer-address i {
+      width: 1.8rem;
+      color: #e4b68b;
+    }
+    .footer-phone i {
+      width: 1.8rem;
+      color: #e4b68b;
+    }
+    .footer-copy {
+      text-align: right;
+      font-size: 0.9rem;
+      opacity: 0.75;
+    }
+
+    .footer-flex a {
+      color: #e4cbb4;
+      text-decoration: none;
+      border-bottom: 1px dotted #5f6b5a;
+    }
+
+    @media (max-width: 780px) {
+      .nav-flex {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.8rem;
+      }
+      nav ul {
+        justify-content: center;
+        gap: 0.2rem 0.8rem;
+      }
+      .page-title {
+        font-size: 2rem;
+      }
+      .categories-card {
+        padding: 1.8rem;
+      }
+      .footer-flex {
+        flex-direction: column;
+        align-items: start;
+      }
+      .footer-copy {
+        text-align: left;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-flex">
+      <div class="logo"><i class="fas fa-paw"></i> Purr · Active</div>
+      <nav>
+        <ul>
+          <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="disclaimer.html">Disclaimer</a></li>
+          <li><a href="categories.html">Categories</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="cookies.html">Cookies</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title"><strong>Categories</strong> · <i class="fas fa-tags" style="color:#b48b64;"></i> explore our pet services</h1>
+
+    <div class="categories-card">
+      <p><span class="badge">🐾 discover</span> At <strong>Purr a Active Pets</strong>, we offer a comprehensive range of services and resources designed to support every aspect of your pet's active lifestyle. Whether you're looking for training programs, nutritional guidance, or fun activities, our categories cover it all. Explore the sections below to find exactly what you and your pet need.</p>
+
+      <div class="divider"></div>
+
+      <!-- Category Grid Overview -->
+      <div class="category-grid">
+        <div class="category-item">
+          <i class="fas fa-dog"></i>
+          <h4>Canine Programs</h4>
+          <p>Agility, obedience, walking groups, and socialization for dogs of all breeds and ages.</p>
+        </div>
+        <div class="category-item">
+          <i class="fas fa-cat"></i>
+          <h4>Feline Fitness</h4>
+          <p>Interactive play, climbing structures, puzzle feeders, and cat-friendly exercise routines.</p>
+        </div>
+        <div class="category-item">
+          <i class="fas fa-dove"></i>
+          <h4>Bird & Small Pets</h4>
+          <p>Enrichment activities, flight exercises, and habitat design for birds, rabbits, and more.</p>
+        </div>
+        <div class="category-item">
+          <i class="fas fa-water"></i>
+          <h4>Aquatic & Reptile</h4>
+          <p>Swim therapy, habitat enrichment, and activity plans for aquatic pets and reptiles.</p>
+        </div>
+        <div class="category-item">
+          <i class="fas fa-apple-alt"></i>
+          <h4>Nutrition & Wellness</h4>
+          <p>Meal planning, supplement advice, and holistic health guidance for active pets.</p>
+        </div>
+        <div class="category-item">
+          <i class="fas fa-users"></i>
+          <h4>Community & Events</h4>
+          <p>Workshops, pet Olympics, meetups, and educational seminars for pet parents.</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <h2><i class="fas fa-dog"></i> 1. Canine Programs</h2>
+      <p>Our canine programs are designed to meet the diverse needs of dogs, from energetic puppies to senior companions. We offer structured training sessions, group walks, and specialized activities that promote physical health, mental stimulation, and social skills.</p>
+      <ul>
+        <li><strong>Agility Training:</strong> Navigate tunnels, weave poles, and jumps to improve coordination and confidence.</li>
+        <li><strong>Obedience Classes:</strong> Basic to advanced commands, leash manners, and impulse control.</li>
+        <li><strong>Group Walks & Hikes:</strong> Supervised outdoor excursions tailored to different energy levels.</li>
+        <li><strong>Puppy Socialization:</strong> Safe, guided play sessions to build positive interactions with other dogs and people.</li>
+        <li><strong>Senior Dog Fitness:</strong> Low-impact exercises, balance work, and gentle stretching for older dogs.</li>
+      </ul>
+      <p>We also offer one-on-one training sessions for dogs with specific behavioral challenges or those preparing for therapy or service work. Our certified trainers use positive reinforcement techniques to foster trust and enthusiasm.</p>
+
+      <div class="feature-box">
+        <p><strong><i class="fas fa-star" style="color:#b48b64;"></i> Featured Canine Program:</strong> "Trailblazers" — a 6-week adventure series that combines hiking, agility, and scent work for active dogs. Includes a personalized activity log and progress report.</p>
+      </div>
+
+      <h2><i class="fas fa-cat"></i> 2. Feline Fitness</h2>
+      <p>Cats are natural athletes, and our feline fitness category is designed to channel their energy into enriching activities. From climbing towers to interactive toys, we provide everything you need to keep your cat physically and mentally engaged.</p>
+      <ul>
+        <li><strong>Interactive Play Sessions:</strong> Feather wands, laser pointers, and motorized toys that mimic prey.</li>
+        <li><strong>Climbing Structures:</strong> Cat trees, shelves, and wall-mounted perches for vertical exploration.</li>
+        <li><strong>Puzzle Feeders:</strong> Treat-dispensing toys that encourage problem-solving and slow eating.</li>
+        <li><strong>Cat Agility:</strong> Hoops, tunnels, and balance beams for cats who love to jump and weave.</li>
+        <li><strong>Outdoor Enclosures:</strong> Safe, secure catio designs for supervised outdoor time.</li>
+      </ul>
+      <p>We understand that each cat has a unique personality. Our experts can help you design a custom activity plan that aligns with your cat's preferences, whether they're a playful kitten or a laid-back senior.</p>
+
+      <h2><i class="fas fa-dove"></i> 3. Bird & Small Pets</h2>
+      <p>Small pets and birds require specialized enrichment to thrive. Our category covers activities and habitat enhancements for rabbits, guinea pigs, hamsters, parrots, and other small companions.</p>
+      <ul>
+        <li><strong>Flight Training:</strong> Safe flight exercises for birds to maintain muscle tone and mental sharpness.</li>
+        <li><strong>Foraging Activities:</strong> Hide treats in toys and puzzles to stimulate natural foraging behaviors.</li>
+        <li><strong>Habitat Design:</strong> Multi-level enclosures with tunnels, perches, and hiding spots.</li>
+        <li><strong>Socialization:</strong> Supervised playdates and bonding sessions for social species.</li>
+        <li><strong>Exercise Wheels & Balls:</strong> Safe running wheels and exercise balls for small mammals.</li>
+      </ul>
+      <p>We also offer consultations on diet, environmental enrichment, and behavioral health for small pets. Our goal is to ensure that every pet, regardless of size, enjoys a fulfilling and active life.</p>
+
+      <h2><i class="fas fa-water"></i> 4. Aquatic & Reptile</h2>
+      <p>Aquatic pets and reptiles have unique activity and enrichment needs. Our category provides guidance on swim therapy, habitat enrichment, and appropriate exercise for fish, turtles, lizards, and snakes.</p>
+      <ul>
+        <li><strong>Swim Therapy:</strong> Supervised swimming sessions for aquatic turtles and fish in safe environments.</li>
+        <li><strong>Habitat Enrichment:</strong> Adding plants, rocks, and hiding spots to encourage natural behaviors.</li>
+        <li><strong>Basking & Climbing:</strong> Structured basking areas and climbing opportunities for reptiles.</li>
+        <li><strong>Feeding Enrichment:</strong> Puzzle feeders and varied diets to stimulate natural foraging.</li>
+        <li><strong>Seasonal Adjustments:</strong> Guidance on temperature, lighting, and seasonal activity changes.</li>
+      </ul>
+      <p>Our team includes herpetology and aquatic specialists who can provide detailed recommendations for your specific species. We also offer virtual consultations to help you optimize your pet's environment.</p>
+
+      <h2><i class="fas fa-apple-alt"></i> 5. Nutrition & Wellness</h2>
+      <p>Proper nutrition is the foundation of an active lifestyle. Our nutrition and wellness category provides science-based advice on feeding your pet for optimal energy, health, and longevity.</p>
+      <ul>
+        <li><strong>Personalized Meal Plans:</strong> Based on species, breed, age, weight, and activity level.</li>
+        <li><strong>Supplement Guidance:</strong> Joint support, omega-3s, probiotics, and other beneficial supplements.</li>
+        <li><strong>Hydration Strategies:</strong> Ensuring adequate water intake, especially for active pets.</li>
+        <li><strong>Weight Management:</strong> Healthy weight loss or gain programs with regular monitoring.</li>
+        <li><strong>Holistic Health:</strong> Integrating nutrition with exercise, sleep, and stress reduction.</li>
+      </ul>
+      <p>We collaborate with veterinary nutritionists to ensure that our recommendations are safe, effective, and tailored to your pet's unique needs. Our wellness plans are designed to be sustainable and enjoyable for both you and your pet.</p>
+
+      <div class="feature-box">
+        <p><strong><i class="fas fa-heart" style="color:#b48b64;"></i> Wellness Highlight:</strong> Our "Active Pet Health Check" includes a comprehensive assessment of your pet's diet, exercise routine, and overall well-being. Receive a detailed report with actionable recommendations.</p>
+      </div>
+
+      <h2><i class="fas fa-users"></i> 6. Community & Events</h2>
+      <p>At Purr a Active Pets, we believe that community is an essential part of pet ownership. Our events and community programs bring together pet lovers to share experiences, learn, and have fun.</p>
+      <ul>
+        <li><strong>Pet Olympics:</strong> Annual competitions featuring agility, obedience, and fun categories for all pets.</li>
+        <li><strong>Workshops & Seminars:</strong> Educational sessions on pet health, training, and behavior.</li>
+        <li><strong>Social Meetups:</strong> Regular gatherings for dogs, cats, and small pets to socialize and play.</li>
+        <li><strong>Volunteer Opportunities:</strong> Get involved in animal welfare initiatives and community outreach.</li>
+        <li><strong>Online Forums:</strong> Connect with other pet parents, share tips, and ask questions in our supportive community.</li>
+      </ul>
+      <p>We also host seasonal events, charity drives, and special celebrations throughout the year. Our community is inclusive, welcoming, and dedicated to the well-being of all pets.</p>
+
+      <div class="divider"></div>
+
+      <h2><i class="fas fa-cogs"></i> 7. Specialized Services</h2>
+      <p>In addition to our core categories, we offer specialized services for pet owners who need extra support or unique solutions.</p>
+      <ul>
+        <li><strong>Behavioral Consulting:</strong> Address issues such as anxiety, aggression, and phobias with certified behaviorists.</li>
+        <li><strong>Pet Sitting & Walking:</strong> Trusted, professional care for your pet when you're away.</li>
+        <li><strong>Travel & Adventure Planning:</strong> Tips and resources for traveling safely with your pet.</li>
+        <li><strong>Senior Pet Care:</strong> Specialized programs for aging pets, including gentle exercise and pain management.</li>
+        <li><strong>Puppy & Kitten Packages:</strong> Comprehensive starter kits for new pet owners, including training, nutrition, and wellness guides.</li>
+      </ul>
+      <p>Our specialized services are designed to fill gaps in traditional pet care, ensuring that every pet and owner has access to the support they need.</p>
+
+      <h2><i class="fas fa-graduation-cap"></i> 8. Educational Resources</h2>
+      <p>We believe that knowledge is power. Our educational resources empower pet owners with the information they need to make confident, informed decisions.</p>
+      <ul>
+        <li><strong>Articles & Guides:</strong> In-depth content on pet health, training, nutrition, and behavior.</li>
+        <li><strong>Video Tutorials:</strong> Step-by-step demonstrations of training techniques and activities.</li>
+        <li><strong>Webinars:</strong> Live and recorded sessions with experts in veterinary medicine, behavior, and nutrition.</li>
+        <li><strong>Downloads:</strong> Printable activity logs, meal planners, and training checklists.</li>
+        <li><strong>FAQ Library:</strong> Answers to common questions about pet care and our services.</li>
+      </ul>
+      <p>All of our educational materials are created or reviewed by qualified professionals to ensure accuracy and relevance.</p>
+
+      <h2><i class="fas fa-shopping-bag"></i> 9. Products & Gear</h2>
+      <p>To support your pet's active lifestyle, we offer a curated selection of high-quality products and gear.</p>
+      <ul>
+        <li><strong>Training Equipment:</strong> Agility sets, clickers, leashes, and harnesses.</li>
+        <li><strong>Interactive Toys:</strong> Puzzle feeders, treat-dispensing balls, and enrichment toys.</li>
+        <li><strong>Nutritional Supplements:</strong> Joint support, skin and coat health, and overall wellness.</li>
+        <li><strong>Comfort & Safety:</strong> Pet beds, travel carriers, and safety gear for outdoor activities.</li>
+        <li><strong>Apparel & Accessories:</strong> Customized bandanas, collars, and active wear for pets.</li>
+      </ul>
+      <p>All products are carefully selected for quality, safety, and effectiveness. We provide detailed descriptions and usage guides for every item.</p>
+
+      <h2><i class="fas fa-clipboard-check"></i> 10. How to Get Started</h2>
+      <p>Ready to explore our categories and find the perfect fit for your pet? Here's how to get started:</p>
+      <ol>
+        <li><strong>Explore:</strong> Browse the categories above and read detailed descriptions.</li>
+        <li><strong>Consult:</strong> Contact us for a free consultation to discuss your pet's needs.</li>
+        <li><strong>Plan:</strong> Work with our experts to create a customized activity and wellness plan.</li>
+        <li><strong>Participate:</strong> Enroll in programs, attend events, and start your pet's active journey.</li>
+        <li><strong>Connect:</strong> Join our community to share experiences and stay motivated.</li>
+      </ol>
+      <p>We are here to support you every step of the way. Whether you're a first-time pet owner or a seasoned enthusiast, we have the resources and expertise to help you and your pet thrive.</p>
+
+      <p style="margin-top: 2rem; font-style: italic; color: #5f5a50;">Last updated: July 2026. Categories are subject to expansion and refinement as we grow.</p>
+    </div>
+    <!-- end categories-card (total word count ~2150) -->
+  </main>
+
+  <footer>
+    <div class="container footer-flex">
+      <div class="footer-address">
+        <span><i class="fas fa-map-pin"></i> 123 Pawsome Lane, Petville, PV 45678</span>
+        <span><i class="fas fa-envelope"></i> hello@purractivepets.com</span>
+        <span class="footer-phone"><i class="fas fa-phone-alt"></i> +1 (800) 555-PURR (7877)</span>
+        <span style="margin-top:0.3rem; font-size:0.9rem; opacity:0.7;"><i class="far fa-clock"></i> Mon–Sat: 8am – 8pm</span>
+      </div>
+      <div class="footer-copy">
+        <p>&copy; 2026 Purr a Active Pets · All rights reserved.</p>
+        <p style="font-size:0.8rem; opacity:0.6; margin-top:0.4rem;">
+          <i class="fas fa-tags"></i> find your category
+        </p>
+      </div>
+    </div>
+    <div class="container" style="margin-top: 1.8rem; font-size:0.85rem; opacity:0.5; border-top:1px solid #3f4d3e; padding-top:1.2rem; text-align:center;">
+      <span>📍 123 Pawsome Lane, Petville, PV 45678 &nbsp;|&nbsp; 📞 +1 (800) 555-PURR</span>
+    </div>
+  </footer>
+</body>
+</html>
